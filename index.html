@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <meta name="theme-color" content="#007bff">
+    
+    <link rel="manifest" href="manifest.json">
+    
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="apple-touch-icon" href="icon.svg">
+
+    <title>Desafio 30 Dias de Inglês</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="quizModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>Teste Rápido de Nivelamento</h2>
+            <p>Responda estas perguntas para personalizarmos o seu plano de 30 dias.</p>
+            <form id="quizForm">
+                </form>
+        </div>
+    </div>
+
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2 id="modalDayTitle"></h2>
+            
+            <div class="task-section">
+                <h3>🎯 1. Input Compreensível (10 min)</h3>
+                <p id="taskInput"></p>
+                <a href="#" id="inputLink" target="_blank" style="display:none;">Ver Recurso</a>
+            </div>
+            
+            <div class="task-section">
+                <h3>🧠 2. Repetição Espaçada (5 min)</h3>
+                <p id="taskRepetition"></p>
+            </div>
+
+            <div class="task-section">
+                <h3>🗣️ 3. Output Ativo (5 min)</h3>
+                <p id="taskOutput"></p>
+                <textarea id="outputJournal" class="journal-box" rows="4" 
+                          placeholder="Escreva o seu 'output' (diário, frases, etc.) aqui. O seu progresso será salvo."></textarea>
+            </div>
+
+            <div class="task-section">
+                <h3>🎉 4. Bónus Emocional (Opcional)</h3>
+                <p id="taskFun"></p>
+            </div>
+
+            <button id="completeDayBtn" class="complete-day-btn">Marcar Dia como Concluído</button>
+        </div>
+    </div>
+
+    <div id="vocabModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button vocab-close">&times;</span>
+            <h2>Meu Banco de Vocabulário</h2>
+            
+            <div class="vocab-menu">
+                <button id="btnShowList" class="menu-btn active">Lista</button>
+                <button id="btnShowFlashcards" class="menu-btn">Praticar (Flashcards)</button>
+            </div>
+
+            <div id="vocabListSection">
+                <form id="vocabForm">
+                    <div class="form-group">
+                        <label for="vocabWord">Palavra em Inglês:</label>
+                        <input type="text" id="vocabWord" required placeholder="Ex: Apple">
+                    </div>
+                    <div class="form-group">
+                        <label for="vocabTranslation">Tradução/Significado:</label>
+                        <input type="text" id="vocabTranslation" required placeholder="Ex: Maçã">
+                    </div>
+                    <button type="submit" class="add-word-btn">Adicionar Palavra</button>
+                </form>
+                <hr class="separator">
+                <h3>Palavras Salvas:</h3>
+                <ul id="vocabList"></ul>
+            </div>
+
+            <div id="vocabFlashcardSection" style="display: none;">
+                <div class="flashcard-container">
+                    <div id="flashcard" class="flashcard">
+                        <div class="flashcard-content">
+                            <h3 id="fcWord">...</h3>
+                            <button id="fcSpeakBtn" class="speak-btn-large">🔊 Ouvir</button>
+                            <p id="fcTranslation" style="display: none;">...</p>
+                        </div>
+                    </div>
+                    <div class="flashcard-controls">
+                        <button id="fcFlipBtn" class="fc-btn">Mostrar Resposta</button>
+                        <button id="fcNextBtn" class="fc-btn next">Próxima &rarr;</button>
+                    </div>
+                    <p id="fcCounter" style="text-align: center; color: #777; margin-top: 10px;">0 / 0</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="mainContent" style="display: none;">
+        <header>
+            <h1>Desafio 30 Dias de Inglês 🇬🇧</h1>
+            <p>Baseado no Método Científico de Aprendizagem</p>
+            <button id="vocabButton" class="vocab-btn">Meu Vocabulário 📚</button>
+        </header>
+
+        <main>
+            <div class="calendar-grid" id="calendar">
+                </div>
+        </main>
+
+        <footer>
+            <button id="resetProgressBtn" class="reset-btn">⚠️ Reiniciar Todo o Progresso</button>
+        </footer>
+    </div>
+
+    <script src="content.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

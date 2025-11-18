@@ -1,0 +1,121 @@
+/* (Mantenha o início igual, só adicionei estilos novos no fim) */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+    padding-bottom: 50px;
+}
+
+header { text-align: center; margin-bottom: 40px; }
+header h1 { color: #0056b3; }
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 15px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.day-box {
+    background-color: #fff;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #007bff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+.day-box:hover { transform: translateY(-5px); box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-color: #007bff; }
+.day-box.completed { background-color: #e6f7ff; border-color: #007bff; color: #0056b3; }
+.day-box.completed::after { content: '✓'; display: block; font-size: 1.2rem; color: #28a745; margin-top: 5px; }
+
+/* Modais */
+.modal {
+    display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%;
+    overflow: auto; background-color: rgba(0, 0, 0, 0.6);
+}
+.modal-content {
+    background-color: #fefefe; margin: 10% auto; padding: 30px; border: 1px solid #888;
+    width: 80%; max-width: 600px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    animation: fadeIn 0.3s;
+}
+@keyframes fadeIn { from {opacity: 0; transform: translateY(-20px);} to {opacity: 1; transform: translateY(0);} }
+.close-button { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+.close-button:hover { color: black; }
+
+.task-section { margin-bottom: 20px; border-left: 4px solid #007bff; padding-left: 15px; }
+.task-section h3 { color: #0056b3; margin-top: 0; }
+
+/* Quiz */
+#quizForm { text-align: left; margin-top: 20px; }
+.quiz-question { margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
+.quiz-question label { display: block; margin: 8px 0; background-color: #f9f9f9; padding: 10px; border-radius: 5px; cursor: pointer; }
+.quiz-question label:hover { background-color: #eef; }
+.quiz-submit-btn { background-color: #28a745; color: white; padding: 12px; border: none; border-radius: 5px; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: 10px; }
+
+/* Diário e Botões */
+.journal-box { width: 100%; box-sizing: border-box; margin-top: 10px; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-family: inherit; }
+.complete-day-btn { background-color: #28a745; color: white; padding: 12px; border: none; border-radius: 5px; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: 20px; }
+.vocab-btn { background-color: #007bff; color: white; border: none; padding: 10px 15px; border-radius: 5px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-top: 20px; }
+
+/* --- ESTILOS VOCABULÁRIO E FLASHCARDS --- */
+
+.vocab-menu { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+.menu-btn { background: none; border: none; font-size: 1rem; cursor: pointer; padding: 5px 10px; color: #666; }
+.menu-btn.active { color: #007bff; font-weight: bold; border-bottom: 2px solid #007bff; }
+
+.form-group { margin-bottom: 15px; }
+.form-group input { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+.add-word-btn { background-color: #007bff; color: white; padding: 10px; border: none; border-radius: 5px; width: 100%; cursor: pointer; }
+.separator { border: 0; height: 1px; background-color: #eee; margin: 20px 0; }
+#vocabList { list-style-type: none; padding: 0; max-height: 200px; overflow-y: auto; }
+
+/* Atualizado: Itens da lista com Flexbox para alinhar botão de som */
+#vocabList li { 
+    background-color: #f9f9f9; 
+    padding: 10px; 
+    border: 1px solid #eee; 
+    border-radius: 4px; 
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Flashcards */
+.flashcard-container { text-align: center; padding: 10px; }
+.flashcard {
+    background-color: #fff; border: 2px solid #007bff; border-radius: 10px;
+    height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.flashcard-content h3 { font-size: 2rem; margin: 0 0 10px 0; color: #333; }
+.flashcard-content p { font-size: 1.5rem; color: #28a745; margin-top: 10px; font-weight: bold; }
+
+/* Botões de Áudio */
+.speak-btn {
+    background: none; border: none; cursor: pointer; font-size: 1.2rem; margin-left: 10px;
+}
+.speak-btn:hover { transform: scale(1.2); }
+
+.speak-btn-large {
+    background-color: #eef; border: 1px solid #ccc; border-radius: 20px; 
+    padding: 5px 15px; cursor: pointer; font-size: 0.9rem; margin-bottom: 10px;
+}
+.speak-btn-large:hover { background-color: #ddd; }
+
+.flashcard-controls { display: flex; gap: 10px; justify-content: center; }
+.fc-btn { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 1rem; }
+#fcFlipBtn { background-color: #ffc107; color: #333; font-weight: bold; }
+.fc-btn.next { background-color: #007bff; color: white; }
+
+footer { text-align: center; margin-top: 50px; }
+.reset-btn { background-color: #dc3545; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 0.9rem; }
